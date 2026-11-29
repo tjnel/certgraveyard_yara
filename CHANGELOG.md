@@ -4,6 +4,14 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.11.29] - 2026-11-29
+
+### Added
+- MAL_Compromised_Cert_CNCMachineRMS_SSL_com_17C187424D8C444559AF0C1E33E92A9E (CNCMachineRMS - SSL.com)
+
+### Modified
+- MAL_Compromised_Cert_WailsLoader_SSL_com_6F9FBC96C2EFA75EBFDC5356E1E926F0 (Updated metadata for WailsLoader)
+
 ## [2026.11.28] - 2026-11-28
 
 ### Added
