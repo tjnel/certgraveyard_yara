@@ -9100,6 +9100,41 @@ rule MAL_Compromised_Cert_Certificate_warming_SSL_com_74FC5C06D52C787D6CECFF46BB
       )
 }
 
+rule MAL_Compromised_Cert_Certificate_warming_Sectigo_39C4A8811EDFC22615DF12227F638FDC {
+   meta:
+      description         = "Detects Certificate warming with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-09-30"
+      version             = "1.0"
+
+      hash                = "c23fd68bc177d579a0d345e657210a5495f90352f5fe0d031b7494d3de346e51"
+      malware             = "Certificate warming"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ZA-ZA d.o.o."
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "39:c4:a8:81:1e:df:c2:26:15:df:12:22:7f:63:8f:dc"
+      cert_thumbprint     = "e02d06a5aa8723e70c393e81191a87392e305c0f"
+      cert_valid_from     = "2026-09-30"
+      cert_valid_to       = "2027-09-30"
+
+      country             = "HR"
+      state               = "Primorsko-goranska županija"
+      locality            = "---"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "39:c4:a8:81:1e:df:c2:26:15:df:12:22:7f:63:8f:dc"
+      )
+}
+
 rule MAL_Compromised_Cert_Certificate_warming_Sectigo_3E13892931705ACBD704987B3BD70202 {
    meta:
       description         = "Detects Certificate warming with compromised cert (Sectigo)"
@@ -23272,6 +23307,41 @@ rule MAL_Compromised_Cert_FakeRVTools_SSL_com_38045E62CCCB2723E049C01C7A8A4B7C {
       for any sig in pe.signatures : (
          sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
          sig.serial == "38:04:5e:62:cc:cb:27:23:e0:49:c0:1c:7a:8a:4b:7c"
+      )
+}
+
+rule MAL_Compromised_Cert_FakeRVTools_SSL_com_408E288A5BDFCD3015F4FA57582A8868 {
+   meta:
+      description         = "Detects FakeRVTools with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-11"
+      version             = "1.0"
+
+      hash                = "69c97192341aca1e9248e014455554372d9fee484b142b860cd81a99a1a7af4c"
+      malware             = "FakeRVTools"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Christopher Crow"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "40:8e:28:8a:5b:df:cd:30:15:f4:fa:57:58:2a:88:68"
+      cert_thumbprint     = "66b992c80dc845fe652bb6eb98cca861578a9e64"
+      cert_valid_from     = "2026-11-11"
+      cert_valid_to       = "2027-11-11"
+
+      country             = "US"
+      state               = "Illinois"
+      locality            = "La Salle"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "40:8e:28:8a:5b:df:cd:30:15:f4:fa:57:58:2a:88:68"
       )
 }
 
@@ -96915,6 +96985,41 @@ rule MAL_Compromised_Cert_Unknown_Sectigo_3628B93BCD902B6B3E1FFDF2E13DFCF5 {
       )
 }
 
+rule MAL_Compromised_Cert_Unknown_Sectigo_3AB719D8B19B7404DEDA9DD53F8EA04B {
+   meta:
+      description         = "Detects Unknown with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-09-14"
+      version             = "1.0"
+
+      hash                = "210993b7d12bfbaf5562738739b04782f579537959f54bb168749d6f4892f5b9"
+      malware             = "Unknown"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "KIROPRAKTOR GUSTAV SELLERGREN ANS"
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "3a:b7:19:d8:b1:9b:74:04:de:da:9d:d5:3f:8e:a0:4b"
+      cert_thumbprint     = "16d0d3344900534a7e18475e57acc5adc5697a38"
+      cert_valid_from     = "2026-09-14"
+      cert_valid_to       = "2027-09-14"
+
+      country             = "NO"
+      state               = "Vestfold"
+      locality            = "---"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "3a:b7:19:d8:b1:9b:74:04:de:da:9d:d5:3f:8e:a0:4b"
+      )
+}
+
 rule MAL_Compromised_Cert_Unknown_Sectigo_3B1955CFEAA2C9C392292E00287D4A6C {
    meta:
       description         = "Detects Unknown with compromised cert (Sectigo)"
@@ -101325,6 +101430,41 @@ rule MAL_Compromised_Cert_WailsLoader_Certum_637FEC2307D9036A81BF27D1385B58FA {
       )
 }
 
+rule MAL_Compromised_Cert_WailsLoader_SSL_com_0382CDEC6F653C1CBEC5784B2755BF82 {
+   meta:
+      description         = "Detects WailsLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-02"
+      version             = "1.0"
+
+      hash                = "da9b22e1a493b889c3cd4d55d0933cf394789b0a8acc4d94defe2af141ea6fc6"
+      malware             = "WailsLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ZA-ZA d.o.o."
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "03:82:cd:ec:6f:65:3c:1c:be:c5:78:4b:27:55:bf:82"
+      cert_thumbprint     = "81301624c589dcec3cd466ac771f11d39368955d31aed3e77007c465cf89fb39"
+      cert_valid_from     = "2026-10-02"
+      cert_valid_to       = "2027-10-02"
+
+      country             = "HR"
+      state               = "Primorje-Gorski Kotar County"
+      locality            = "Viškovo"
+      email               = "???"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "03:82:cd:ec:6f:65:3c:1c:be:c5:78:4b:27:55:bf:82"
+      )
+}
+
 rule MAL_Compromised_Cert_WailsLoader_SSL_com_385D9136BEFA8E2362C40F597694BAE3 {
    meta:
       description         = "Detects WailsLoader with compromised cert (SSL.com)"
@@ -101392,6 +101532,76 @@ rule MAL_Compromised_Cert_WailsLoader_SSL_com_6F9FBC96C2EFA75EBFDC5356E1E926F0 {
       for any sig in pe.signatures : (
          sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
          sig.serial == "6f:9f:bc:96:c2:ef:a7:5e:bf:dc:53:56:e1:e9:26:f0"
+      )
+}
+
+rule MAL_Compromised_Cert_WailsLoader_SSL_com_75355296C2C5B1656B2851463527EE02 {
+   meta:
+      description         = "Detects WailsLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-20"
+      version             = "1.0"
+
+      hash                = "9a09cc9e36f6fdb346b1a00cb2a5d9e8c458cde9da2545004e811d1b5dc08125"
+      malware             = "WailsLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "A-core OÜ"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "75:35:52:96:c2:c5:b1:65:6b:28:51:46:35:27:ee:02"
+      cert_thumbprint     = "d468f3c958fe84f0d89d995df40f916171af1350aacf4a0ad4e890d6a7fbd680"
+      cert_valid_from     = "2026-11-20"
+      cert_valid_to       = "2027-11-20"
+
+      country             = "EE"
+      state               = "Harju County"
+      locality            = "Tallinn"
+      email               = "???"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "75:35:52:96:c2:c5:b1:65:6b:28:51:46:35:27:ee:02"
+      )
+}
+
+rule MAL_Compromised_Cert_WailsLoader_Sectigo_02F680622B2D3F682783A6B7331C21F3 {
+   meta:
+      description         = "Detects WailsLoader with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-01"
+      version             = "1.0"
+
+      hash                = "f531f118aa87cb69d41a61ac3a7f08ad0e1104ff3154cae5624ef07ab6f2f4ed"
+      malware             = "WailsLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ATLET TRENING AS"
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "02:f6:80:62:2b:2d:3f:68:27:83:a6:b7:33:1c:21:f3"
+      cert_thumbprint     = "bf8a4582fa8380358ee804feec34676c78a49d9f8b895ff258b7b5ece3c3fa9c"
+      cert_valid_from     = "2026-10-01"
+      cert_valid_to       = "2027-10-01"
+
+      country             = "NO"
+      state               = "Vestland"
+      locality            = "???"
+      email               = "???"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "02:f6:80:62:2b:2d:3f:68:27:83:a6:b7:33:1c:21:f3"
       )
 }
 

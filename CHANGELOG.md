@@ -4,6 +4,17 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.11.30] - 2026-11-30
+
+### Added
+- MAL_Compromised_Cert_WailsLoader_SSL_com_0382CDEC6F653C1CBEC5784B2755BF82 (WailsLoader - SSL.com)
+- MAL_Compromised_Cert_WailsLoader_Sectigo_02F680622B2D3F682783A6B7331C21F3 (WailsLoader - Sectigo)
+- MAL_Compromised_Cert_WailsLoader_SSL_com_0382CDEC6F653C1CBEC5784B2755BF82 (WailsLoader - SSL.com)
+- MAL_Compromised_Cert_FakeRVTools_SSL_com_408E288A5BDFCD3015F4FA57582A8868 (FakeRVTools - SSL.com)
+- MAL_Compromised_Cert_Certificate_warming_Sectigo_39C4A8811EDFC22615DF12227F638FDC (Certificate warming - Sectigo)
+- MAL_Compromised_Cert_Unknown_Sectigo_3AB719D8B19B7404DEDA9DD53F8EA04B (Unknown - Sectigo)
+- MAL_Compromised_Cert_WailsLoader_SSL_com_75355296C2C5B1656B2851463527EE02 (WailsLoader - SSL.com)
+
 ## [2026.11.29] - 2026-11-29
 
 ### Added
