@@ -4,6 +4,12 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.01] - 2026-12-01
+
+### Added
+- MAL_Compromised_Cert_WailsLoader_Sectigo_2F680622B2D3F682783A6B7331C21F3 (WailsLoader - Sectigo)
+- MAL_Compromised_Cert_Unknown_DigiCert_B09667EC6435CF744E627ACFEBC22B6 (Unknown - DigiCert)
+
 ## [2026.11.30] - 2026-11-30
 
 ### Added

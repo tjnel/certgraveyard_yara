@@ -87990,6 +87990,41 @@ rule MAL_Compromised_Cert_Unknown_DigiCert_1BDC9C2C1A1922C5A71C2575CF61317 {
       )
 }
 
+rule MAL_Compromised_Cert_Unknown_DigiCert_B09667EC6435CF744E627ACFEBC22B6 {
+   meta:
+      description         = "Detects Unknown with compromised cert (DigiCert)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-24"
+      version             = "1.0"
+
+      hash                = "8c8b777e31a71584456c25bd4398433c125e0faf037fa385b4dae991e3353e6f"
+      malware             = "Unknown"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Baxter Healthcare Corporation"
+      cert_issuer_short   = "DigiCert"
+      cert_issuer         = "DigiCert G5 CS ECC SHA384 2021 CA1"
+      cert_serial         = "b0:96:67:ec:64:35:cf:74:4e:62:7a:cf:eb:c2:2b:6"
+      cert_thumbprint     = "fd805f7b57ef5b72b16b7ba480474a224de48b53"
+      cert_valid_from     = "2026-11-24"
+      cert_valid_to       = "2027-11-23"
+
+      country             = "US"
+      state               = "Illinois"
+      locality            = "Deerfield"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "DigiCert G5 CS ECC SHA384 2021 CA1" and
+         sig.serial == "b0:96:67:ec:64:35:cf:74:4e:62:7a:cf:eb:c2:2b:6"
+      )
+}
+
 rule MAL_Compromised_Cert_Unknown_DigiCert_BA8762BC2DFC682CA35F2E24100918F {
    meta:
       description         = "Detects Unknown with compromised cert (DigiCert)"
@@ -101602,6 +101637,41 @@ rule MAL_Compromised_Cert_WailsLoader_Sectigo_02F680622B2D3F682783A6B7331C21F3 {
       for any sig in pe.signatures : (
          sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
          sig.serial == "02:f6:80:62:2b:2d:3f:68:27:83:a6:b7:33:1c:21:f3"
+      )
+}
+
+rule MAL_Compromised_Cert_WailsLoader_Sectigo_2F680622B2D3F682783A6B7331C21F3 {
+   meta:
+      description         = "Detects WailsLoader with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-01"
+      version             = "1.0"
+
+      hash                = "8d10f80dc4c1622dc22373f1b8ec206c842f5a27bcf8413fe384d2ebb51ee04e"
+      malware             = "WailsLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ATLET TRENING AS"
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "2f:68:06:22:b2:d3:f6:82:78:3a:6b:73:31:c2:1f:3"
+      cert_thumbprint     = "8ea2d3d16d44427b166532d4ccc2feb9dafee6e7"
+      cert_valid_from     = "2026-10-01"
+      cert_valid_to       = "2027-10-01"
+
+      country             = "NO"
+      state               = "Vestland"
+      locality            = "---"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "2f:68:06:22:b2:d3:f6:82:78:3a:6b:73:31:c2:1f:3"
       )
 }
 
