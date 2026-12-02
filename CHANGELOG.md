@@ -4,6 +4,12 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.02] - 2026-12-02
+
+### Added
+- MAL_Compromised_Cert_Unknown_Certum_528367D6258DB1270100AC2393A699E4 (Unknown - Certum)
+- MAL_Compromised_Cert_Unknown_GlobalSign_46CA7B7A979DDC7762406C9F (Unknown - GlobalSign)
+
 ## [2026.12.01] - 2026-12-01
 
 ### Added
