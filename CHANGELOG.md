@@ -4,6 +4,14 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.04] - 2026-12-04
+
+### Added
+- MAL_Compromised_Cert_HijackLoader_Microsoft_33000E2197474B8522FFFF55EB0000000E2197 (HijackLoader - Microsoft)
+- MAL_Compromised_Cert_Unknown_SSL_com_18A12E18CE140DB8397C579297C01BE0 (Unknown - SSL.com)
+- MAL_Compromised_Cert_Unknown_Certum_528367D6258DB1270100AC2393A699E4 (Unknown - Certum)
+- MAL_Compromised_Cert_Golden_Gh0st_Loader_Certum_1D6C92070701518D115132FC21CABE07 (Golden Gh0st Loader - Certum)
+
 ## [2026.12.02] - 2026-12-02
 
 ### Added
