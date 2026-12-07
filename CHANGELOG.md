@@ -4,6 +4,19 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.07] - 2026-12-07
+
+### Added
+- MAL_Compromised_Cert_FakeRMM_SSL_com_465667E472EB23DA5C367656AE216AD1 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_CloneRAT_Microsoft_330009B369947878304E31DEA600000009B369 (CloneRAT - Microsoft)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_1BAB2B462FCD305B618D111D4C0CD216 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_GhostPulse_SSL_com_1604BF5D07A780DF6B16F53D30651CE4 (GhostPulse - SSL.com)
+- MAL_Compromised_Cert_HijackLoader_SSL_com_1A0150EDF8AE3609AB04344B5A35E405 (HijackLoader - SSL.com)
+- MAL_Compromised_Cert_FakeNmap_SSL_com_5CD9AFF116356327BAA1939A302C499E (FakeNmap - SSL.com)
+
+### Modified
+- MAL_Compromised_Cert_GhostPulse_SSL_com_18A12E18CE140DB8397C579297C01BE0 (Updated metadata for GhostPulse)
+
 ## [2026.12.04] - 2026-12-04
 
 ### Added

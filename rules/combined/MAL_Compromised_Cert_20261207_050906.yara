@@ -10220,6 +10220,41 @@ rule MAL_Compromised_Cert_ClearFake_SSL_com_7F71AF692330002E03E1311EB8A8B7E0 {
       )
 }
 
+rule MAL_Compromised_Cert_CloneRAT_Microsoft_330009B369947878304E31DEA600000009B369 {
+   meta:
+      description         = "Detects CloneRAT with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-29"
+      version             = "1.0"
+
+      hash                = "221a90f92499cc709137bd0b7f2c28c2e9252a3728c77bfc623179f5073f79ce"
+      malware             = "CloneRAT"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Tobias Weihmann Software Development OÜ"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 03"
+      cert_serial         = "33:00:09:b3:69:94:78:78:30:4e:31:de:a6:00:00:00:09:b3:69"
+      cert_thumbprint     = "76d7450d0c3090fda8d87bc35dee374ce3db8d88"
+      cert_valid_from     = "2026-10-29"
+      cert_valid_to       = "2026-11-01"
+
+      country             = "EE"
+      state               = "Harjumaa"
+      locality            = "Tallinn"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
+         sig.serial == "33:00:09:b3:69:94:78:78:30:4e:31:de:a6:00:00:00:09:b3:69"
+      )
+}
+
 rule MAL_Compromised_Cert_Cloudhaze_Microsoft_330001788B3E825C8401C7B2A200000001788B {
    meta:
       description         = "Detects Cloudhaze with compromised cert (Microsoft)"
@@ -21630,6 +21665,41 @@ rule MAL_Compromised_Cert_FakeNSFW_SSL_com_6C4689B65D5CCF9975C0FAC8B7050FAA {
       )
 }
 
+rule MAL_Compromised_Cert_FakeNmap_SSL_com_5CD9AFF116356327BAA1939A302C499E {
+   meta:
+      description         = "Detects FakeNmap with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-11"
+      version             = "1.0"
+
+      hash                = "e0fb4089f2d9d166a9e57b997c7c2026b9db8df79ea5ce4cd825b291a2c0f504"
+      malware             = "FakeNmap"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Arnie Rutland"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "5c:d9:af:f1:16:35:63:27:ba:a1:93:9a:30:2c:49:9e"
+      cert_thumbprint     = "b8a8e9511d8ef1ca840d3e309daecb0c750b6325"
+      cert_valid_from     = "2026-11-11"
+      cert_valid_to       = "2027-11-11"
+
+      country             = "US"
+      state               = "Tennessee"
+      locality            = "Covington"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "5c:d9:af:f1:16:35:63:27:ba:a1:93:9a:30:2c:49:9e"
+      )
+}
+
 rule MAL_Compromised_Cert_FakeNordVPN_GlobalSign_28A32C8C6B5D437DE2F42E54 {
    meta:
       description         = "Detects FakeNordVPN with compromised cert (GlobalSign)"
@@ -23030,6 +23100,41 @@ rule MAL_Compromised_Cert_FakeRMM_SSL_com_09867A82C28DB37CDBEC2A426D6B528E {
       )
 }
 
+rule MAL_Compromised_Cert_FakeRMM_SSL_com_1BAB2B462FCD305B618D111D4C0CD216 {
+   meta:
+      description         = "Detects FakeRMM with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-23"
+      version             = "1.0"
+
+      hash                = "de07d91930554a2c6fa54d30c52d79264871850007732f207718fbc43b1c2acf"
+      malware             = "FakeRMM"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Ex 313 LTD"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "1b:ab:2b:46:2f:cd:30:5b:61:8d:11:1d:4c:0c:d2:16"
+      cert_thumbprint     = "49694fadbbf2fde248bcba18fc107064822f061c"
+      cert_valid_from     = "2026-11-23"
+      cert_valid_to       = "2027-11-23"
+
+      country             = "NG"
+      state               = "Lagos"
+      locality            = "Lekki"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "1b:ab:2b:46:2f:cd:30:5b:61:8d:11:1d:4c:0c:d2:16"
+      )
+}
+
 rule MAL_Compromised_Cert_FakeRMM_SSL_com_31618F4DCEC27DC87917A80F27A84C00 {
    meta:
       description         = "Detects FakeRMM with compromised cert (SSL.com)"
@@ -23062,6 +23167,41 @@ rule MAL_Compromised_Cert_FakeRMM_SSL_com_31618F4DCEC27DC87917A80F27A84C00 {
       for any sig in pe.signatures : (
          sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
          sig.serial == "31:61:8f:4d:ce:c2:7d:c8:79:17:a8:0f:27:a8:4c:00"
+      )
+}
+
+rule MAL_Compromised_Cert_FakeRMM_SSL_com_465667E472EB23DA5C367656AE216AD1 {
+   meta:
+      description         = "Detects FakeRMM with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-29"
+      version             = "1.0"
+
+      hash                = "1ffb76d89f3fb8a184e9484c4986adffb57c159032f4d040019a0d7dc56eb58c"
+      malware             = "FakeRMM"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Zero NYX Technologies LLC"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com EV Code Signing Intermediate CA RSA R3"
+      cert_serial         = "46:56:67:e4:72:eb:23:da:5c:36:76:56:ae:21:6a:d1"
+      cert_thumbprint     = "efeb011652fabc589bb8661c9065e839bf97478b"
+      cert_valid_from     = "2026-10-29"
+      cert_valid_to       = "2027-10-29"
+
+      country             = "US"
+      state               = "Colorado"
+      locality            = "Denver"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com EV Code Signing Intermediate CA RSA R3" and
+         sig.serial == "46:56:67:e4:72:eb:23:da:5c:36:76:56:ae:21:6a:d1"
       )
 }
 
@@ -28035,6 +28175,76 @@ rule MAL_Compromised_Cert_Gh0stRAT_Sectigo_2F38DE4CED0B070973B9E9B9B1DCFA7F {
       )
 }
 
+rule MAL_Compromised_Cert_GhostPulse_SSL_com_1604BF5D07A780DF6B16F53D30651CE4 {
+   meta:
+      description         = "Detects GhostPulse with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-12"
+      version             = "1.0"
+
+      hash                = "b767ade896b0e8b1d5e68e109ed1df96b6c7b130e47d012a1701395d3b23aef1"
+      malware             = "GhostPulse"
+      malware_type        = "Remote access tool"
+      malware_notes       = ""
+
+      signer              = "Carman Tew"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "16:04:bf:5d:07:a7:80:df:6b:16:f5:3d:30:65:1c:e4"
+      cert_thumbprint     = "84fc5c2d343f50157ab0f60e204ce774237364fd"
+      cert_valid_from     = "2026-11-12"
+      cert_valid_to       = "2027-11-12"
+
+      country             = "US"
+      state               = "North Carolina"
+      locality            = "Laurinburg"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "16:04:bf:5d:07:a7:80:df:6b:16:f5:3d:30:65:1c:e4"
+      )
+}
+
+rule MAL_Compromised_Cert_GhostPulse_SSL_com_18A12E18CE140DB8397C579297C01BE0 {
+   meta:
+      description         = "Detects GhostPulse with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-23"
+      version             = "1.0"
+
+      hash                = "b6f5b8800ffa82385a0b010e189b9e96e974b9fbb43d647496a7f67a832ae7dd"
+      malware             = "GhostPulse"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Myiesha Parish"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "18:a1:2e:18:ce:14:0d:b8:39:7c:57:92:97:c0:1b:e0"
+      cert_thumbprint     = "b57a61f4d6043ce67b50a05ff204bcdd89867c82"
+      cert_valid_from     = "2026-10-23"
+      cert_valid_to       = "2027-10-23"
+
+      country             = "US"
+      state               = "Texas"
+      locality            = "Spring"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "18:a1:2e:18:ce:14:0d:b8:39:7c:57:92:97:c0:1b:e0"
+      )
+}
+
 rule MAL_Compromised_Cert_GhostSocks_Certum_1905352485295F24C0DB0A61AE7EFC68 {
    meta:
       description         = "Detects GhostSocks with compromised cert (Certum)"
@@ -32897,6 +33107,41 @@ rule MAL_Compromised_Cert_HijackLoader_Microsoft_33000E2197474B8522FFFF55EB00000
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
          sig.serial == "33:00:0e:21:97:47:4b:85:22:ff:ff:55:eb:00:00:00:0e:21:97"
+      )
+}
+
+rule MAL_Compromised_Cert_HijackLoader_SSL_com_1A0150EDF8AE3609AB04344B5A35E405 {
+   meta:
+      description         = "Detects HijackLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-10"
+      version             = "1.0"
+
+      hash                = "16cb434af2466032856d60c27d483fc24a83c8bb3e2f5cdb0ff728cef56cc7b7"
+      malware             = "HijackLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Deazuah Sudler"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "1a:01:50:ed:f8:ae:36:09:ab:04:34:4b:5a:35:e4:05"
+      cert_thumbprint     = "4457ceba3f5bc14e3b81e609a4df32e8d56fdd4a"
+      cert_valid_from     = "2026-11-10"
+      cert_valid_to       = "2027-11-10"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Jacksonville"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "1a:01:50:ed:f8:ae:36:09:ab:04:34:4b:5a:35:e4:05"
       )
 }
 
