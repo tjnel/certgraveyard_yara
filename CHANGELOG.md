@@ -4,6 +4,15 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.08] - 2026-12-08
+
+### Added
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000B463EC8436FF4C1E62E830000000B463E (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Golden_Gh0st_Loader_Certum_43C171714F77F5E8DCEDB633A901115B (Golden Gh0st Loader - Certum)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000DA388576B3F791F611CC20000000DA388 (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000DBDE6865388B7A1857D4C0000000DBDE6 (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000DD7D8E86CC69220BAA1240000000DD7D8 (Nizlo RMM Loader - Microsoft)
+
 ## [2026.12.07] - 2026-12-07
 
 ### Added
