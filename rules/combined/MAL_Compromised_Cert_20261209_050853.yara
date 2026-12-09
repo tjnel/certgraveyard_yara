@@ -43785,6 +43785,111 @@ rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000B463EC8436FF4C1E62E830
       )
 }
 
+rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000BB7816F7E0DB8090CF0680000000BB781 {
+   meta:
+      description         = "Detects Nizlo RMM Loader with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-01"
+      version             = "1.0"
+
+      hash                = "d3ed0c2f2bb3f06177437105b96747dca95e93fe88457c43eccf62df06a7c56b"
+      malware             = "Nizlo RMM Loader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "CLOUD 84 HOLDINGS, LLC"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS EOC CA 03"
+      cert_serial         = "33:00:0b:b7:81:6f:7e:0d:b8:09:0c:f0:68:00:00:00:0b:b7:81"
+      cert_thumbprint     = "27815a5be7a4e0dd0f0ad6d3d22f3d62928965df"
+      cert_valid_from     = "2026-12-01"
+      cert_valid_to       = "2026-12-04"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Ocala"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS EOC CA 03" and
+         sig.serial == "33:00:0b:b7:81:6f:7e:0d:b8:09:0c:f0:68:00:00:00:0b:b7:81"
+      )
+}
+
+rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000BCFC4698E5D66FBA7B9B60000000BCFC4 {
+   meta:
+      description         = "Detects Nizlo RMM Loader with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-02"
+      version             = "1.0"
+
+      hash                = "44e655840de61f70c038271856b451651a51c6b6a12e56a65708ea22c77dcdaf"
+      malware             = "Nizlo RMM Loader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "CLOUD 84 HOLDINGS, LLC"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS EOC CA 04"
+      cert_serial         = "33:00:0b:cf:c4:69:8e:5d:66:fb:a7:b9:b6:00:00:00:0b:cf:c4"
+      cert_thumbprint     = "712399e27971b0569c4b167e7fa028b323ac9c64"
+      cert_valid_from     = "2026-12-02"
+      cert_valid_to       = "2026-12-05"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Ocala"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS EOC CA 04" and
+         sig.serial == "33:00:0b:cf:c4:69:8e:5d:66:fb:a7:b9:b6:00:00:00:0b:cf:c4"
+      )
+}
+
+rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000D6A2F00B9882AF3339C920000000D6A2F {
+   meta:
+      description         = "Detects Nizlo RMM Loader with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-26"
+      version             = "1.0"
+
+      hash                = "ec9fc963a5f4f2554e8a5fe316406a2b90dc4afa4c17ef435ecf14cdc9b03437"
+      malware             = "Nizlo RMM Loader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "CLOUD 84 HOLDINGS, LLC"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 04"
+      cert_serial         = "33:00:0d:6a:2f:00:b9:88:2a:f3:33:9c:92:00:00:00:0d:6a:2f"
+      cert_thumbprint     = "cb75e25b582f9ab67458138edf1ba84e790d78d7"
+      cert_valid_from     = "2026-11-26"
+      cert_valid_to       = "2026-11-29"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Ocala"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 04" and
+         sig.serial == "33:00:0d:6a:2f:00:b9:88:2a:f3:33:9c:92:00:00:00:0d:6a:2f"
+      )
+}
+
 rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000DA388576B3F791F611CC20000000DA388 {
    meta:
       description         = "Detects Nizlo RMM Loader with compromised cert (Microsoft)"
@@ -43887,6 +43992,41 @@ rule MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000DD7D8E86CC69220BAA1240
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
          sig.serial == "33:00:0d:d7:d8:e8:6c:c6:92:20:ba:a1:24:00:00:00:0d:d7:d8"
+      )
+}
+
+rule MAL_Compromised_Cert_Nizlo_RMM_Loader_SSL_com_D9394DDCCA89FD4844977D2589286D3 {
+   meta:
+      description         = "Detects Nizlo RMM Loader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-09-17"
+      version             = "1.0"
+
+      hash                = "3c458b7abc7d9fec591aaf25d999562452a64a6f07660f3c09eda8090c3d38c0"
+      malware             = "Nizlo RMM Loader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "CLOUD 84 HOLDINGS, LLC"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "d9:39:4d:dc:ca:89:fd:48:44:97:7d:25:89:28:6d:3"
+      cert_thumbprint     = "5ca1482cd4f645276a6d369c05a6262ce8cc39fe"
+      cert_valid_from     = "2026-09-17"
+      cert_valid_to       = "2027-09-17"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Ocala"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "d9:39:4d:dc:ca:89:fd:48:44:97:7d:25:89:28:6d:3"
       )
 }
 
@@ -56732,6 +56872,41 @@ rule MAL_Compromised_Cert_RedLine_Sectigo_14148CADC21B517295AC8AB7A3839B14 {
       for any sig in pe.signatures : (
          sig.issuer contains "Sectigo Public Code Signing CA E36" and
          sig.serial == "14:14:8c:ad:c2:1b:51:72:95:ac:8a:b7:a3:83:9b:14"
+      )
+}
+
+rule MAL_Compromised_Cert_ReggerTaskBot_Certum_528367D6258DB1270100AC2393A699E4 {
+   meta:
+      description         = "Detects ReggerTaskBot with compromised cert (Certum)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-30"
+      version             = "1.0"
+
+      hash                = "688a5bcb6b37e772f3c424334cfa8f31f763cf02339d2bcd12800b9ab2a6565d"
+      malware             = "ReggerTaskBot"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Goto 10 Software Oy"
+      cert_issuer_short   = "Certum"
+      cert_issuer         = "Certum Code Signing 2021 CA"
+      cert_serial         = "52:83:67:d6:25:8d:b1:27:01:00:ac:23:93:a6:99:e4"
+      cert_thumbprint     = "2530BB7FDB2A976135372567A868480C2C9323AB"
+      cert_valid_from     = "2026-10-30"
+      cert_valid_to       = "2027-10-30"
+
+      country             = "FI"
+      state               = "Uusimaa"
+      locality            = "Sipoo"
+      email               = "???"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Certum Code Signing 2021 CA" and
+         sig.serial == "52:83:67:d6:25:8d:b1:27:01:00:ac:23:93:a6:99:e4"
       )
 }
 
@@ -71852,6 +72027,111 @@ rule MAL_Compromised_Cert_SideWinder_Microsoft_330007994E3AC7660B30A208600000000
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS EOC CA 04" and
          sig.serial == "33:00:07:99:4e:3a:c7:66:0b:30:a2:08:60:00:00:00:07:99:4e"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000854EE38BDA872C785056D0000000854EE {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-12"
+      version             = "1.0"
+
+      hash                = "91fc3bf4caf5d6014b1f344b865ab1e063d6a7e9acf5705ad7ced4df91620771"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ISABEL ALEJANDRA FLORES"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 03"
+      cert_serial         = "33:00:08:54:ee:38:bd:a8:72:c7:85:05:6d:00:00:00:08:54:ee"
+      cert_thumbprint     = "eb945b5baad995febe5de6d7586127f83ad0229e"
+      cert_valid_from     = "2026-10-12"
+      cert_valid_to       = "2026-10-15"
+
+      country             = "US"
+      state               = "in"
+      locality            = "East Chicago"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
+         sig.serial == "33:00:08:54:ee:38:bd:a8:72:c7:85:05:6d:00:00:00:08:54:ee"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000ABE9A8210147FF23E84A50000000ABE9A {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-04"
+      version             = "1.0"
+
+      hash                = "53de6d9138476ce0d55fa6a1449d16189478f81f7cd2983580af0e8c8b247a1a"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = "https://rogueauthority.org/signed-loader-cobalt-strike-crowdstrike-disguise"
+
+      signer              = "ISABEL ALEJANDRA FLORES"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 04"
+      cert_serial         = "33:00:0a:be:9a:82:10:14:7f:f2:3e:84:a5:00:00:00:0a:be:9a"
+      cert_thumbprint     = "e9dda859e0566eb29239ad8a92360773e33d087d"
+      cert_valid_from     = "2026-11-04"
+      cert_valid_to       = "2026-11-07"
+
+      country             = "US"
+      state               = "in"
+      locality            = "East Chicago"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 04" and
+         sig.serial == "33:00:0a:be:9a:82:10:14:7f:f2:3e:84:a5:00:00:00:0a:be:9a"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000D07F2743808FA2811E8040000000D07F2 {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-23"
+      version             = "1.0"
+
+      hash                = "0c3afb30eca4de018a7a3aa42ab43acc4a3c998595ba1802da876feffb419bcc"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ISABEL ALEJANDRA FLORES"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 03"
+      cert_serial         = "33:00:0d:07:f2:74:38:08:fa:28:11:e8:04:00:00:00:0d:07:f2"
+      cert_thumbprint     = "aae6b6cca9e4872d6bd9d092a26bf62a415ee740"
+      cert_valid_from     = "2026-11-23"
+      cert_valid_to       = "2026-11-26"
+
+      country             = "US"
+      state               = "in"
+      locality            = "East Chicago"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
+         sig.serial == "33:00:0d:07:f2:74:38:08:fa:28:11:e8:04:00:00:00:0d:07:f2"
       )
 }
 
@@ -87543,7 +87823,7 @@ rule MAL_Compromised_Cert_Unknown_Certum_528367D6258DB1270100AC2393A699E4 {
       date                = "2026-10-30"
       version             = "1.0"
 
-      hash                = "688a5bcb6b37e772f3c424334cfa8f31f763cf02339d2bcd12800b9ab2a6565d"
+      hash                = "53f55d9d87be7851c0448efeb37d06f521c5250a4ad85921b98672188768d0ea"
       malware             = "Unknown"
       malware_type        = "Unknown"
       malware_notes       = ""
@@ -87552,14 +87832,14 @@ rule MAL_Compromised_Cert_Unknown_Certum_528367D6258DB1270100AC2393A699E4 {
       cert_issuer_short   = "Certum"
       cert_issuer         = "Certum Code Signing 2021 CA"
       cert_serial         = "52:83:67:d6:25:8d:b1:27:01:00:ac:23:93:a6:99:e4"
-      cert_thumbprint     = "2530BB7FDB2A976135372567A868480C2C9323AB"
+      cert_thumbprint     = "2530bb7fdb2a976135372567a868480c2c9323ab"
       cert_valid_from     = "2026-10-30"
       cert_valid_to       = "2027-10-30"
 
       country             = "FI"
       state               = "Uusimaa"
       locality            = "Sipoo"
-      email               = "???"
+      email               = "---"
       rdn_serial_number   = ""
 
    condition:

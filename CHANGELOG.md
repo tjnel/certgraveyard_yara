@@ -4,6 +4,20 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.09] - 2026-12-09
+
+### Added
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000D6A2F00B9882AF3339C920000000D6A2F (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000BB7816F7E0DB8090CF0680000000BB781 (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_Microsoft_33000BCFC4698E5D66FBA7B9B60000000BCFC4 (Nizlo RMM Loader - Microsoft)
+- MAL_Compromised_Cert_Nizlo_RMM_Loader_SSL_com_D9394DDCCA89FD4844977D2589286D3 (Nizlo RMM Loader - SSL.com)
+
+### Modified
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000D07F2743808FA2811E8040000000D07F2 (Updated metadata for SideWinder)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000ABE9A8210147FF23E84A50000000ABE9A (Updated metadata for SideWinder)
+- MAL_Compromised_Cert_ReggerTaskBot_Certum_528367D6258DB1270100AC2393A699E4 (Updated metadata for ReggerTaskBot)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000854EE38BDA872C785056D0000000854EE (Updated metadata for SideWinder)
+
 ## [2026.12.08] - 2026-12-08
 
 ### Added
