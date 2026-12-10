@@ -4,6 +4,19 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.10] - 2026-12-10
+
+### Added
+- MAL_Compromised_Cert_ReggerTaskBot_Sectigo_E153A9A2D1DC0BB7D888A40BF28700B4 (ReggerTaskBot - Sectigo)
+- MAL_Compromised_Cert_SepoliaRAT_SSL_com_2AAE8D3091BE719A9A196387697E5BA5 (SepoliaRAT - SSL.com)
+- MAL_Compromised_Cert_Hermes_RAT_SSL_com_2EC3BC243BBB2521B6A7CE59DF0481B2 (Hermes RAT - SSL.com)
+- MAL_Compromised_Cert_SepoliaRAT_SSL_com_629645FCF6413460FE09F5ECA993E698 (SepoliaRAT - SSL.com)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000C371A086039860ED5E1350000000C371A (SideWinder - Microsoft)
+- MAL_Compromised_Cert_Unknown_Microsoft_33000CF28C4532536D83EB95640000000CF28C (Unknown - Microsoft)
+- MAL_Compromised_Cert_c2_agent_Sectigo_00E153A9A2D1DC0BB7D888A40BF28700B4 (c2_agent - Sectigo)
+- MAL_Compromised_Cert_Forever_Botnet_BR_01_Sectigo_51AA655DB72E14A299AF9C0E372DD74D (Forever Botnet,BR-01 - Sectigo)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000C5F261FA4FABB6C1EE3D50000000C5F26 (SideWinder - Microsoft)
+
 ## [2026.12.09] - 2026-12-09
 
 ### Added
