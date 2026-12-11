@@ -7770,6 +7770,41 @@ rule MAL_Compromised_Cert_CastleLoader_SSL_com_1AB29E886DBAF6A0942AA73DA480DD91 
       )
 }
 
+rule MAL_Compromised_Cert_CastleLoader_SSL_com_36B9BF54814A39DEBABA9884959E8DE7 {
+   meta:
+      description         = "Detects CastleLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-01"
+      version             = "1.0"
+
+      hash                = "842358c0526860b76c63870c5ece853895925fd4f9a990e04d732ffcf609efa2"
+      malware             = "CastleLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Tory Duncan"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "36:b9:bf:54:81:4a:39:de:ba:ba:98:84:95:9e:8d:e7"
+      cert_thumbprint     = "4aac707c35e3a96df6fbc22a4d765144a4cafcaf"
+      cert_valid_from     = "2026-12-01"
+      cert_valid_to       = "2027-12-01"
+
+      country             = "US"
+      state               = "Louisiana"
+      locality            = "Thibodaux"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "36:b9:bf:54:81:4a:39:de:ba:ba:98:84:95:9e:8d:e7"
+      )
+}
+
 rule MAL_Compromised_Cert_CastleLoader_SSL_com_470613F0D1D9F36168DACDF8AE8C4D24 {
    meta:
       description         = "Detects CastleLoader with compromised cert (SSL.com)"
@@ -36082,6 +36117,41 @@ rule MAL_Compromised_Cert_Latrodectus_stage2_Microsoft_330005A96D055159B905B6967
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 01" and
          sig.serial == "33:00:05:a9:6d:05:51:59:b9:05:b6:96:76:00:00:00:05:a9:6d"
+      )
+}
+
+rule MAL_Compromised_Cert_LawfulRAT_SSL_com_7EEACEDDB2AED46902F8A3B86891FED4 {
+   meta:
+      description         = "Detects LawfulRAT with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-07"
+      version             = "1.0"
+
+      hash                = "590ab01503759a6e23f924d0812bb5e16e927561ba628f2761b6d55f72eee7c5"
+      malware             = "LawfulRAT"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Asia Heard"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "7e:ea:ce:dd:b2:ae:d4:69:02:f8:a3:b8:68:91:fe:d4"
+      cert_thumbprint     = "6d4c2cf44a87ef27aaaa0b66f013ffef14cfb4c0"
+      cert_valid_from     = "2026-11-07"
+      cert_valid_to       = "2027-11-07"
+
+      country             = "US"
+      state               = "Alabama"
+      locality            = "Tallassee"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "7e:ea:ce:dd:b2:ae:d4:69:02:f8:a3:b8:68:91:fe:d4"
       )
 }
 
@@ -86660,6 +86730,41 @@ rule MAL_Compromised_Cert_UNK_50_SSL_com_554D7BF243723DB6B45FBA7BD522DFD4 {
       )
 }
 
+rule MAL_Compromised_Cert_UNK_50_SSL_com_655B06A87D6825AD1B98ED8E24743B70 {
+   meta:
+      description         = "Detects UNK-50 with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-07"
+      version             = "1.0"
+
+      hash                = "0b8345f943c9ec37fd8144ae2321ecbd0c8ddfdeecd6482e6fc23c4095d29636"
+      malware             = "UNK-50"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Briahviahn Brown Sloan"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "65:5b:06:a8:7d:68:25:ad:1b:98:ed:8e:24:74:3b:70"
+      cert_thumbprint     = "2f58c717513f9603ea91f9f2aaefa377dc223d38"
+      cert_valid_from     = "2026-11-07"
+      cert_valid_to       = "2027-11-07"
+
+      country             = "US"
+      state               = "North Carolina"
+      locality            = "Laurinburg"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "65:5b:06:a8:7d:68:25:ad:1b:98:ed:8e:24:74:3b:70"
+      )
+}
+
 rule MAL_Compromised_Cert_UNK_50_SSL_com_6DD090DA6EF020AF225D08185D884669 {
    meta:
       description         = "Detects UNK-50 with compromised cert (SSL.com)"
@@ -99855,6 +99960,41 @@ rule MAL_Compromised_Cert_ValleyRAT_Certum_1D0AB4F108CE8496648853FA1A7BA839 {
       )
 }
 
+rule MAL_Compromised_Cert_ValleyRAT_Certum_1E9F159D471B599237DF5953DCFFD83 {
+   meta:
+      description         = "Detects ValleyRAT with compromised cert (Certum)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-03-19"
+      version             = "1.0"
+
+      hash                = "fbc24d481224db39a4a5af717a6eb21daf9cb868c6a60943c17a4dbf14be6522"
+      malware             = "ValleyRAT"
+      malware_type        = "Unknown"
+      malware_notes       = "C2: 134.122.139.114"
+
+      signer              = "四川博信达通讯科技有限公司"
+      cert_issuer_short   = "Certum"
+      cert_issuer         = "Certum Extended Validation Code Signing 2021 CA"
+      cert_serial         = "1e:9f:15:9d:47:1b:59:92:37:df:59:53:dc:ff:d8:3"
+      cert_thumbprint     = "1fcde34d64d1c04a734f74a8518dab5d288cf3b3"
+      cert_valid_from     = "2026-03-19"
+      cert_valid_to       = "2027-03-19"
+
+      country             = "CN"
+      state               = "四川"
+      locality            = "乐山"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Certum Extended Validation Code Signing 2021 CA" and
+         sig.serial == "1e:9f:15:9d:47:1b:59:92:37:df:59:53:dc:ff:d8:3"
+      )
+}
+
 rule MAL_Compromised_Cert_ValleyRAT_Certum_1F614124E11DE641C7D2C7D0A3C6100C {
    meta:
       description         = "Detects ValleyRAT with compromised cert (Certum)"
@@ -102687,6 +102827,41 @@ rule MAL_Compromised_Cert_WailsLoader_SSL_com_385D9136BEFA8E2362C40F597694BAE3 {
       for any sig in pe.signatures : (
          sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
          sig.serial == "38:5d:91:36:be:fa:8e:23:62:c4:0f:59:76:94:ba:e3"
+      )
+}
+
+rule MAL_Compromised_Cert_WailsLoader_SSL_com_6C9B68968256C861005BCECCD630513D {
+   meta:
+      description         = "Detects WailsLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-22"
+      version             = "1.0"
+
+      hash                = "3577417c393821dacd3dc341f1ad2eb62b3f8ff6a61115e6df418b44a4a4eee4"
+      malware             = "WailsLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "021 d.o.o."
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "6c:9b:68:96:82:56:c8:61:00:5b:ce:cc:d6:30:51:3d"
+      cert_thumbprint     = "7d6c0599d193bfad7e8df7b7a95e4a3640d4f867"
+      cert_valid_from     = "2026-10-22"
+      cert_valid_to       = "2027-10-22"
+
+      country             = "HR"
+      state               = "Split-Dalmatia County"
+      locality            = "Split"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "6c:9b:68:96:82:56:c8:61:00:5b:ce:cc:d6:30:51:3d"
       )
 }
 

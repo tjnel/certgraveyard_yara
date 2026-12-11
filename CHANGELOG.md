@@ -4,6 +4,15 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.11] - 2026-12-11
+
+### Added
+- MAL_Compromised_Cert_UNK_50_SSL_com_655B06A87D6825AD1B98ED8E24743B70 (UNK-50 - SSL.com)
+- MAL_Compromised_Cert_ValleyRAT_Certum_1E9F159D471B599237DF5953DCFFD83 (ValleyRAT - Certum)
+- MAL_Compromised_Cert_LawfulRAT_SSL_com_7EEACEDDB2AED46902F8A3B86891FED4 (LawfulRAT - SSL.com)
+- MAL_Compromised_Cert_WailsLoader_SSL_com_6C9B68968256C861005BCECCD630513D (WailsLoader - SSL.com)
+- MAL_Compromised_Cert_CastleLoader_SSL_com_36B9BF54814A39DEBABA9884959E8DE7 (CastleLoader - SSL.com)
+
 ## [2026.12.10] - 2026-12-10
 
 ### Added
