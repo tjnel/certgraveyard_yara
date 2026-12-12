@@ -4,6 +4,19 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.12] - 2026-12-12
+
+### Added
+- MAL_Compromised_Cert_UNK_50_Microsoft_33000E91053A3C1FCC2A05C7C20000000E9105 (UNK-50 - Microsoft)
+- MAL_Compromised_Cert_Unknown_SSL_com_CEBFA81DE5DB37A7ADD32315B7984A2 (Unknown - SSL.com)
+- MAL_Compromised_Cert_FakeDocument_Sectigo_DC082DCAB19314067C3EA1A84D0A1B82 (FakeDocument - Sectigo)
+- MAL_Compromised_Cert_FakeDocument_Microsoft_33000EB4847516050FF2DAEB120000000EB484 (FakeDocument - Microsoft)
+- MAL_Compromised_Cert_Golden_Gh0st_Loader_Certum_750C1AF71932641DC012FCF10348EF1 (Golden Gh0st Loader - Certum)
+- MAL_Compromised_Cert_GhostPulse_SSL_com_301B4F8173D3298A1D19A860D2521494 (GhostPulse - SSL.com)
+- MAL_Compromised_Cert_FakeDocument_SSL_com_255F9024D40C816097F961D80269717A (FakeDocument - SSL.com)
+- MAL_Compromised_Cert_Unknown_Certum_32DE572042A894CF77D035ED72064365 (Unknown - Certum)
+- MAL_Compromised_Cert_RuRAT_SSL_com_607FD73B65B20C954E6833EEC6038C8A (RuRAT - SSL.com)
+
 ## [2026.12.11] - 2026-12-11
 
 ### Added
