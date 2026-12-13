@@ -4,6 +4,14 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.13] - 2026-12-13
+
+### Added
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000E95935FCBD8B6166F8B970000000E9593 (SideWinder - Microsoft)
+
+### Modified
+- MAL_Compromised_Cert_FakeWallet_SSL_com_607FD73B65B20C954E6833EEC6038C8A (Updated metadata for FakeWallet)
+
 ## [2026.12.12] - 2026-12-12
 
 ### Added
