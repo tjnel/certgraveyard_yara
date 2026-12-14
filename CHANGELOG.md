@@ -4,6 +4,14 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.14] - 2026-12-14
+
+### Added
+- MAL_Compromised_Cert_NetSupport_RAT_Microsoft_33000CBE06107ABE9C90550C0B0000000CBE06 (NetSupport RAT - Microsoft)
+- MAL_Compromised_Cert_Golden_Gh0st_Loader_DigiCert_4E9391E83D3663613DD0192261CB30F (Golden Gh0st Loader - DigiCert)
+- MAL_Compromised_Cert_Unknown_Sectigo_45C4500F8E479D214CD77912E6609348 (Unknown - Sectigo)
+- MAL_Compromised_Cert_Unknown_SSL_com_7BDBD59D58D8FC1893FEA7BF9C363428 (Unknown - SSL.com)
+
 ## [2026.12.13] - 2026-12-13
 
 ### Added

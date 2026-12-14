@@ -30030,6 +30030,41 @@ rule MAL_Compromised_Cert_Golden_Gh0st_Loader_DigiCert_0E53B99068FF7BF9C1BBBB025
       )
 }
 
+rule MAL_Compromised_Cert_Golden_Gh0st_Loader_DigiCert_4E9391E83D3663613DD0192261CB30F {
+   meta:
+      description         = "Detects Golden Gh0st Loader with compromised cert (DigiCert)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-07-08"
+      version             = "1.0"
+
+      hash                = "d5d4c8ffd3f33f498e365f7f7bc1c8da02f2095010a2894fb886ce81309d4dde"
+      malware             = "Golden Gh0st Loader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "PARSEK INKREMENT DOO Nis"
+      cert_issuer_short   = "DigiCert"
+      cert_issuer         = "DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1"
+      cert_serial         = "4e:93:91:e8:3d:36:63:61:3d:d0:19:22:61:cb:30:f"
+      cert_thumbprint     = "24ce72f7521522b7e5937bf965c04958216740ff"
+      cert_valid_from     = "2026-07-08"
+      cert_valid_to       = "2027-07-07"
+
+      country             = "RS"
+      state               = "---"
+      locality            = "Nis"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1" and
+         sig.serial == "4e:93:91:e8:3d:36:63:61:3d:d0:19:22:61:cb:30:f"
+      )
+}
+
 rule MAL_Compromised_Cert_Golden_Gh0st_Loader_DigiCert_65A52C21A339B9FA1AD1845EC5852DF {
    meta:
       description         = "Detects Golden Gh0st Loader with compromised cert (DigiCert)"
@@ -42627,6 +42662,41 @@ rule MAL_Compromised_Cert_NetSupport_RAT_Microsoft_330007F9A364B898353AA18804000
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 01" and
          sig.serial == "33:00:07:f9:a3:64:b8:98:35:3a:a1:88:04:00:00:00:07:f9:a3"
+      )
+}
+
+rule MAL_Compromised_Cert_NetSupport_RAT_Microsoft_33000CBE06107ABE9C90550C0B0000000CBE06 {
+   meta:
+      description         = "Detects NetSupport RAT with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-10"
+      version             = "1.0"
+
+      hash                = "0cea423a48cbbf933bc1f91f36cdb08fecedc2445864cc1edd78cd879c66245e"
+      malware             = "NetSupport RAT"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "KEVIN HOLLOWAY"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS EOC CA 04"
+      cert_serial         = "33:00:0c:be:06:10:7a:be:9c:90:55:0c:0b:00:00:00:0c:be:06"
+      cert_thumbprint     = "7389966f1e002705d539f3e25e76f6d9bfcc2f77"
+      cert_valid_from     = "2026-12-10"
+      cert_valid_to       = "2026-12-13"
+
+      country             = "US"
+      state               = "fl"
+      locality            = "Winter Springs"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS EOC CA 04" and
+         sig.serial == "33:00:0c:be:06:10:7a:be:9c:90:55:0c:0b:00:00:00:0c:be:06"
       )
 }
 
@@ -97195,6 +97265,41 @@ rule MAL_Compromised_Cert_Unknown_SSL_com_7AB605B1E1AB02C04422CE5490977D20 {
       )
 }
 
+rule MAL_Compromised_Cert_Unknown_SSL_com_7BDBD59D58D8FC1893FEA7BF9C363428 {
+   meta:
+      description         = "Detects Unknown with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-06"
+      version             = "1.0"
+
+      hash                = "fa3b21e68034c28213f2c8168dfb969443581893c63f6ae65fec8b360313a3a8"
+      malware             = "Unknown"
+      malware_type        = "Unknown"
+      malware_notes       = "https://rogueauthority.org/tauri-video-player-installer-shellcode-runner"
+
+      signer              = "Brandi Liner"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "7b:db:d5:9d:58:d8:fc:18:93:fe:a7:bf:9c:36:34:28"
+      cert_thumbprint     = "0b0a8e0e1be62f62643e4cc0881c1344b4995537"
+      cert_valid_from     = "2026-11-06"
+      cert_valid_to       = "2027-11-06"
+
+      country             = "US"
+      state               = "Louisiana"
+      locality            = "Thibodaux"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "7b:db:d5:9d:58:d8:fc:18:93:fe:a7:bf:9c:36:34:28"
+      )
+}
+
 rule MAL_Compromised_Cert_Unknown_SSL_com_7BF5E26CE882AE1C5BA03045E6FEA073 {
    meta:
       description         = "Detects Unknown with compromised cert (SSL.com)"
@@ -98767,6 +98872,41 @@ rule MAL_Compromised_Cert_Unknown_Sectigo_3FF70CFB935B5B7136DC064BC320EAF7 {
       for any sig in pe.signatures : (
          sig.issuer contains "Sectigo Public Code Signing CA R36" and
          sig.serial == "3f:f7:0c:fb:93:5b:5b:71:36:dc:06:4b:c3:20:ea:f7"
+      )
+}
+
+rule MAL_Compromised_Cert_Unknown_Sectigo_45C4500F8E479D214CD77912E6609348 {
+   meta:
+      description         = "Detects Unknown with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-26"
+      version             = "1.0"
+
+      hash                = "a63c0144298bc6bae5054d8805012b9e08d1563f06a8425af0a1d3f1c2475eac"
+      malware             = "Unknown"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "BRIXON S.A. DE C.V."
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "45:c4:50:0f:8e:47:9d:21:4c:d7:79:12:e6:60:93:48"
+      cert_thumbprint     = "fccf342fba37b890d36d71633f3af5a843aa2598"
+      cert_valid_from     = "2026-11-26"
+      cert_valid_to       = "2028-02-24"
+
+      country             = "MX"
+      state               = "Ciudad de México"
+      locality            = "---"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "45:c4:50:0f:8e:47:9d:21:4c:d7:79:12:e6:60:93:48"
       )
 }
 
