@@ -28455,6 +28455,41 @@ rule MAL_Compromised_Cert_GhostPulse_SSL_com_18A12E18CE140DB8397C579297C01BE0 {
       )
 }
 
+rule MAL_Compromised_Cert_GhostPulse_SSL_com_28215851BCDCE6CD80CF514B7E31D0F1 {
+   meta:
+      description         = "Detects GhostPulse with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-02"
+      version             = "1.0"
+
+      hash                = "bca7ae96f320c6b67003faf7a0af55dfd2f633d363053f3d62c9e546c331de73"
+      malware             = "GhostPulse"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Dikevous Whatley"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "28:21:58:51:bc:dc:e6:cd:80:cf:51:4b:7e:31:d0:f1"
+      cert_thumbprint     = "aea318347ad82ea587a0598a34935b50e69e39df"
+      cert_valid_from     = "2026-12-02"
+      cert_valid_to       = "2027-12-02"
+
+      country             = "US"
+      state               = "Texas"
+      locality            = "Sherman"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "28:21:58:51:bc:dc:e6:cd:80:cf:51:4b:7e:31:d0:f1"
+      )
+}
+
 rule MAL_Compromised_Cert_GhostPulse_SSL_com_301B4F8173D3298A1D19A860D2521494 {
    meta:
       description         = "Detects GhostPulse with compromised cert (SSL.com)"
@@ -72797,6 +72832,76 @@ rule MAL_Compromised_Cert_SideWinder_Microsoft_33000E95935FCBD8B6166F8B970000000
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
          sig.serial == "33:00:0e:95:93:5f:cb:d8:b6:16:6f:8b:97:00:00:00:0e:95:93"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000F134208EF1B7B250273AD0000000F1342 {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-11"
+      version             = "1.0"
+
+      hash                = "71cf2ee12e794014d312df4b5aa60c9b8c1d60cbe29124be8a738808e817ab67"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "JYCELIA ANNTAESHA MCKINLEY"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 03"
+      cert_serial         = "33:00:0f:13:42:08:ef:1b:7b:25:02:73:ad:00:00:00:0f:13:42"
+      cert_thumbprint     = "859674ec382bedff60a8dc760aa167835fa1172e"
+      cert_valid_from     = "2026-12-11"
+      cert_valid_to       = "2026-12-14"
+
+      country             = "US"
+      state               = "ms"
+      locality            = "Starkville"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
+         sig.serial == "33:00:0f:13:42:08:ef:1b:7b:25:02:73:ad:00:00:00:0f:13:42"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000F52D8B20E8E1B08F637860000000F52D8 {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-13"
+      version             = "1.0"
+
+      hash                = "8b61bf10b7a7fe7a74e680c7870e90bc704fbd83c76077947ae4318b6aea9fd5"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "JYCELIA ANNTAESHA MCKINLEY"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 03"
+      cert_serial         = "33:00:0f:52:d8:b2:0e:8e:1b:08:f6:37:86:00:00:00:0f:52:d8"
+      cert_thumbprint     = "a864623a9c4c267406ac5ad53bde6b75467be95c"
+      cert_valid_from     = "2026-12-13"
+      cert_valid_to       = "2026-12-16"
+
+      country             = "US"
+      state               = "ms"
+      locality            = "Starkville"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
+         sig.serial == "33:00:0f:52:d8:b2:0e:8e:1b:08:f6:37:86:00:00:00:0f:52:d8"
       )
 }
 
