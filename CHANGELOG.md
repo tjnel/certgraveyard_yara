@@ -4,6 +4,13 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.17] - 2026-12-17
+
+### Added
+- MAL_Compromised_Cert_HijackLoader_SSL_com_491E652658756F1D8156318495294FC9 (HijackLoader - SSL.com)
+- MAL_Compromised_Cert_ZohoAssistLoader_DigiCert_4E924433AA309A0B2A1A89C6524409E (ZohoAssistLoader - DigiCert)
+- MAL_Compromised_Cert_MbLoader_GlobalSign_3800CF39D19734714CA846A7 (MbLoader - GlobalSign)
+
 ## [2026.12.15] - 2026-12-15
 
 ### Added

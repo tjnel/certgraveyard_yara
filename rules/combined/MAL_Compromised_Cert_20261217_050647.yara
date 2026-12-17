@@ -33670,6 +33670,41 @@ rule MAL_Compromised_Cert_HijackLoader_SSL_com_3B5B4773444AC9CBF876FEA36838CE6F 
       )
 }
 
+rule MAL_Compromised_Cert_HijackLoader_SSL_com_491E652658756F1D8156318495294FC9 {
+   meta:
+      description         = "Detects HijackLoader with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-11-10"
+      version             = "1.0"
+
+      hash                = "7294ef15dc773fed183b56fab64af8a74eec5fd85a80320d3b7a598bdb7c43a9"
+      malware             = "HijackLoader"
+      malware_type        = "Unknown"
+      malware_notes       = "https://rogueauthority.org/fake-prusaslicer-affinity-installers-github-desktop-backdoor"
+
+      signer              = "Roberto Carrillo"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "49:1e:65:26:58:75:6f:1d:81:56:31:84:95:29:4f:c9"
+      cert_thumbprint     = "5dc5482657b23c62bb5b9e9718197fa49cc4459f"
+      cert_valid_from     = "2026-11-10"
+      cert_valid_to       = "2027-11-10"
+
+      country             = "US"
+      state               = "Texas"
+      locality            = "Killeen"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "49:1e:65:26:58:75:6f:1d:81:56:31:84:95:29:4f:c9"
+      )
+}
+
 rule MAL_Compromised_Cert_HijackLoader_SSL_com_583EBAB435BEF414F9EE16A193F0BC50 {
    meta:
       description         = "Detects HijackLoader with compromised cert (SSL.com)"
@@ -40002,6 +40037,41 @@ rule MAL_Compromised_Cert_Matanbuchus_TrustOcean_1EF6392B2993A6F67578299659467EA
       for any sig in pe.signatures : (
          sig.issuer contains "TrustOcean Organization Software Vendor CA" and
          sig.serial == "1e:f6:39:2b:29:93:a6:f6:75:78:29:96:59:46:7e:a8"
+      )
+}
+
+rule MAL_Compromised_Cert_MbLoader_GlobalSign_3800CF39D19734714CA846A7 {
+   meta:
+      description         = "Detects MbLoader with compromised cert (GlobalSign)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2025-10-14"
+      version             = "1.0"
+
+      hash                = "6248ff696b6c1264dfd58aa2d12769e1947c99bc28b2381b554390d288507e8e"
+      malware             = "MbLoader"
+      malware_type        = "Unknown"
+      malware_notes       = "https://rogueauthority.org/mailbird-4-38-2-supply-chain-signed-dll"
+
+      signer              = "Health Super One Inc."
+      cert_issuer_short   = "GlobalSign"
+      cert_issuer         = "GlobalSign GCC R45 EV CodeSigning CA 2020"
+      cert_serial         = "38:00:cf:39:d1:97:34:71:4c:a8:46:a7"
+      cert_thumbprint     = "5dae4d578ee83e298b1fa5659efaca35d0d2c567"
+      cert_valid_from     = "2025-10-14"
+      cert_valid_to       = "2028-10-14"
+
+      country             = "US"
+      state               = "New York"
+      locality            = "Elmhurst"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "GlobalSign GCC R45 EV CodeSigning CA 2020" and
+         sig.serial == "38:00:cf:39:d1:97:34:71:4c:a8:46:a7"
       )
 }
 
@@ -108567,6 +108637,41 @@ rule MAL_Compromised_Cert_Zhong_Stealer_Verokey_04EB8615F356CF0F5BF4DBCD08238DA4
       for any sig in pe.signatures : (
          sig.issuer contains "Verokey High Assurance Secure Code EV" and
          sig.serial == "04:eb:86:15:f3:56:cf:0f:5b:f4:db:cd:08:23:8d:a4"
+      )
+}
+
+rule MAL_Compromised_Cert_ZohoAssistLoader_DigiCert_4E924433AA309A0B2A1A89C6524409E {
+   meta:
+      description         = "Detects ZohoAssistLoader with compromised cert (DigiCert)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-04-23"
+      version             = "1.0"
+
+      hash                = "3112301233e54aef10afb7c08c019c55037ba19b00bd10724811b91e25b1b875"
+      malware             = "ZohoAssistLoader"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "ROYAL EXPRESS, LLC"
+      cert_issuer_short   = "DigiCert"
+      cert_issuer         = "DigiCert Trusted G4 Code Signing RSA4096 SHA256 2021 CA1"
+      cert_serial         = "4e:92:44:33:aa:30:9a:0b:2a:1a:89:c6:52:44:09:e"
+      cert_thumbprint     = "f03457de0e2331b300fd66f099551a561dcbe571"
+      cert_valid_from     = "2026-04-23"
+      cert_valid_to       = "2027-04-22"
+
+      country             = "US"
+      state               = "MICHIGAN"
+      locality            = "Lansing"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "DigiCert Trusted G4 Code Signing RSA4096 SHA256 2021 CA1" and
+         sig.serial == "4e:92:44:33:aa:30:9a:0b:2a:1a:89:c6:52:44:09:e"
       )
 }
 
