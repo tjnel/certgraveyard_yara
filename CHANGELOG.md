@@ -4,6 +4,17 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.19] - 2026-12-19
+
+### Added
+- MAL_Compromised_Cert_SeroRAT_Certum_73B0D5A9CBCE85F16F82794B110779F3 (SeroRAT - Certum)
+- MAL_Compromised_Cert_Forever_Botnet_BR_01_SSL_com_100504EA23D6A8B7E7EC91CBEF744E4A (Forever Botnet,BR-01 - SSL.com)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000D39DFF3A581ABB31A76490000000D39DF (SideWinder - Microsoft)
+- MAL_Compromised_Cert_GhostPulse_SSL_com_794A2D2F67808F7FC0E5CA4F348EAE33 (GhostPulse - SSL.com)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000F99EF5BE314EA549533C90000000F99EF (SideWinder - Microsoft)
+- MAL_Compromised_Cert_ReggerTaskBot_Sectigo_1432B1AA1130A7FD3282702F90DE8BBD (ReggerTaskBot - Sectigo)
+- MAL_Compromised_Cert_Gh0stRAT_Certum_3F531EC880492FD616634AE82AB9F11C (Gh0stRAT - Certum)
+
 ## [2026.12.17] - 2026-12-17
 
 ### Added

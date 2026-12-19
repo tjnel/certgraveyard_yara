@@ -26670,6 +26670,41 @@ rule MAL_Compromised_Cert_Forever_Botnet_BR_01_Microsoft_330008DCD7BAA40977D7FE5
       )
 }
 
+rule MAL_Compromised_Cert_Forever_Botnet_BR_01_SSL_com_100504EA23D6A8B7E7EC91CBEF744E4A {
+   meta:
+      description         = "Detects Forever Botnet,BR-01 with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-03"
+      version             = "1.0"
+
+      hash                = "797a248cc79173b9e90d05032875f8b2402f12448e7ef3f70e5d6c7a650b37d8"
+      malware             = "Forever Botnet,BR-01"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Jose Garcia"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "10:05:04:ea:23:d6:a8:b7:e7:ec:91:cb:ef:74:4e:4a"
+      cert_thumbprint     = "83f5c5f4c0c70ed4d9f4944c1acfba1839468672"
+      cert_valid_from     = "2026-12-03"
+      cert_valid_to       = "2027-12-03"
+
+      country             = "US"
+      state               = "Texas"
+      locality            = "Houston"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "10:05:04:ea:23:d6:a8:b7:e7:ec:91:cb:ef:74:4e:4a"
+      )
+}
+
 rule MAL_Compromised_Cert_Forever_Botnet_BR_01_Sectigo_00C69698DD8E61DEE8A1D93828AB378761 {
    meta:
       description         = "Detects Forever Botnet,BR-01 with compromised cert (Sectigo)"
@@ -27965,6 +28000,41 @@ rule MAL_Compromised_Cert_Gh0stRAT_Certum_2D85A7A16D1EB86DFD92B00F6267733D {
       )
 }
 
+rule MAL_Compromised_Cert_Gh0stRAT_Certum_3F531EC880492FD616634AE82AB9F11C {
+   meta:
+      description         = "Detects Gh0stRAT with compromised cert (Certum)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-13"
+      version             = "1.0"
+
+      hash                = "d5b9331e6c35b3c92b1d7c244790e4f77f517002183eb03f477ddd6f81054a40"
+      malware             = "Gh0stRAT"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "铜陵挽枫网络科技有限公司"
+      cert_issuer_short   = "Certum"
+      cert_issuer         = "Certum Extended Validation Code Signing 2021 CA"
+      cert_serial         = "3f:53:1e:c8:80:49:2f:d6:16:63:4a:e8:2a:b9:f1:1c"
+      cert_thumbprint     = "dbfe79a32c4f323162da96c81d5a690deb5f0a18"
+      cert_valid_from     = "2026-10-13"
+      cert_valid_to       = "2027-10-13"
+
+      country             = "CN"
+      state               = "安徽省"
+      locality            = "铜陵市"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Certum Extended Validation Code Signing 2021 CA" and
+         sig.serial == "3f:53:1e:c8:80:49:2f:d6:16:63:4a:e8:2a:b9:f1:1c"
+      )
+}
+
 rule MAL_Compromised_Cert_Gh0stRAT_Certum_46C6C62207C137E628861568419977EE {
    meta:
       description         = "Detects Gh0stRAT with compromised cert (Certum)"
@@ -28522,6 +28592,41 @@ rule MAL_Compromised_Cert_GhostPulse_SSL_com_301B4F8173D3298A1D19A860D2521494 {
       for any sig in pe.signatures : (
          sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
          sig.serial == "30:1b:4f:81:73:d3:29:8a:1d:19:a8:60:d2:52:14:94"
+      )
+}
+
+rule MAL_Compromised_Cert_GhostPulse_SSL_com_794A2D2F67808F7FC0E5CA4F348EAE33 {
+   meta:
+      description         = "Detects GhostPulse with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-25"
+      version             = "1.0"
+
+      hash                = "d958b6f75368f1b285aed0662ea3ce2c41225d5d972cbfed129efa6f38b6bb81"
+      malware             = "GhostPulse"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Samantha Steinmann"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "79:4a:2d:2f:67:80:8f:7f:c0:e5:ca:4f:34:8e:ae:33"
+      cert_thumbprint     = "67baf859a0f9c311c917f4f2fde90b4cd9d24e05"
+      cert_valid_from     = "2026-10-25"
+      cert_valid_to       = "2027-10-25"
+
+      country             = "US"
+      state               = "Ohio"
+      locality            = "Hamilton"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "79:4a:2d:2f:67:80:8f:7f:c0:e5:ca:4f:34:8e:ae:33"
       )
 }
 
@@ -57435,6 +57540,41 @@ rule MAL_Compromised_Cert_ReggerTaskBot_Certum_528367D6258DB1270100AC2393A699E4 
       )
 }
 
+rule MAL_Compromised_Cert_ReggerTaskBot_Sectigo_1432B1AA1130A7FD3282702F90DE8BBD {
+   meta:
+      description         = "Detects ReggerTaskBot with compromised cert (Sectigo)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-03"
+      version             = "1.0"
+
+      hash                = "4107ddbaa85fa84d24c01253e5849a17a9e0aa1fec0137164aa2a153f1a25a6d"
+      malware             = "ReggerTaskBot"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "E REGNSKAP & FORVALTNING AS"
+      cert_issuer_short   = "Sectigo"
+      cert_issuer         = "Sectigo Public Code Signing CA EV R36"
+      cert_serial         = "14:32:b1:aa:11:30:a7:fd:32:82:70:2f:90:de:8b:bd"
+      cert_thumbprint     = "0286ef2a7420fc972409b12322c6750440031469"
+      cert_valid_from     = "2026-12-03"
+      cert_valid_to       = "2027-12-03"
+
+      country             = "NO"
+      state               = "Viken"
+      locality            = "---"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Sectigo Public Code Signing CA EV R36" and
+         sig.serial == "14:32:b1:aa:11:30:a7:fd:32:82:70:2f:90:de:8b:bd"
+      )
+}
+
 rule MAL_Compromised_Cert_ReggerTaskBot_Sectigo_E153A9A2D1DC0BB7D888A40BF28700B4 {
    meta:
       description         = "Detects ReggerTaskBot with compromised cert (Sectigo)"
@@ -72275,6 +72415,41 @@ rule MAL_Compromised_Cert_SepoliaRAT_SSL_com_629645FCF6413460FE09F5ECA993E698 {
       )
 }
 
+rule MAL_Compromised_Cert_SeroRAT_Certum_73B0D5A9CBCE85F16F82794B110779F3 {
+   meta:
+      description         = "Detects SeroRAT with compromised cert (Certum)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-09-30"
+      version             = "1.0"
+
+      hash                = "df6c6bb53f8acd0c8e78223973d066e0b64012a2d5ba9bb7857fbc577995ea5d"
+      malware             = "SeroRAT"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Yishui Chenze E-Commerce Studio"
+      cert_issuer_short   = "Certum"
+      cert_issuer         = "Certum Extended Validation Code Signing 2021 CA"
+      cert_serial         = "73:b0:d5:a9:cb:ce:85:f1:6f:82:79:4b:11:07:79:f3"
+      cert_thumbprint     = "c56e3059e8fbcd91ba231961b2cd8e9d1a7ed1b0"
+      cert_valid_from     = "2026-09-30"
+      cert_valid_to       = "2027-09-30"
+
+      country             = "CN"
+      state               = "山东省"
+      locality            = "临沂市"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Certum Extended Validation Code Signing 2021 CA" and
+         sig.serial == "73:b0:d5:a9:cb:ce:85:f1:6f:82:79:4b:11:07:79:f3"
+      )
+}
+
 rule MAL_Compromised_Cert_ServHelper_Sectigo_44FE73F320AA8B7B4F5CA910AA22333A {
    meta:
       description         = "Detects ServHelper with compromised cert (Sectigo)"
@@ -72870,6 +73045,41 @@ rule MAL_Compromised_Cert_SideWinder_Microsoft_33000D07F2743808FA2811E8040000000
       )
 }
 
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000D39DFF3A581ABB31A76490000000D39DF {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-14"
+      version             = "1.0"
+
+      hash                = "fa4184bbc54d96dd968fb6d62d772f5feee6aef12bc4ce1d40a34cd959cf56a8"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "JYCELIA ANNTAESHA MCKINLEY"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS EOC CA 03"
+      cert_serial         = "33:00:0d:39:df:f3:a5:81:ab:b3:1a:76:49:00:00:00:0d:39:df"
+      cert_thumbprint     = "e863126cb3239b934466e0aff7fe122db7997aba"
+      cert_valid_from     = "2026-12-14"
+      cert_valid_to       = "2026-12-17"
+
+      country             = "US"
+      state               = "ms"
+      locality            = "Starkville"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS EOC CA 03" and
+         sig.serial == "33:00:0d:39:df:f3:a5:81:ab:b3:1a:76:49:00:00:00:0d:39:df"
+      )
+}
+
 rule MAL_Compromised_Cert_SideWinder_Microsoft_33000E95935FCBD8B6166F8B970000000E9593 {
    meta:
       description         = "Detects SideWinder with compromised cert (Microsoft)"
@@ -72972,6 +73182,41 @@ rule MAL_Compromised_Cert_SideWinder_Microsoft_33000F52D8B20E8E1B08F637860000000
       for any sig in pe.signatures : (
          sig.issuer contains "Microsoft ID Verified CS AOC CA 03" and
          sig.serial == "33:00:0f:52:d8:b2:0e:8e:1b:08:f6:37:86:00:00:00:0f:52:d8"
+      )
+}
+
+rule MAL_Compromised_Cert_SideWinder_Microsoft_33000F99EF5BE314EA549533C90000000F99EF {
+   meta:
+      description         = "Detects SideWinder with compromised cert (Microsoft)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-12-15"
+      version             = "1.0"
+
+      hash                = "d05dfd66de48efa8f957f0a5a693702f98a1ae1c47920d60eb54ba8555382774"
+      malware             = "SideWinder"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "JYCELIA ANNTAESHA MCKINLEY"
+      cert_issuer_short   = "Microsoft"
+      cert_issuer         = "Microsoft ID Verified CS AOC CA 04"
+      cert_serial         = "33:00:0f:99:ef:5b:e3:14:ea:54:95:33:c9:00:00:00:0f:99:ef"
+      cert_thumbprint     = "ad323f3806be5563e687861b661086094131d301"
+      cert_valid_from     = "2026-12-15"
+      cert_valid_to       = "2026-12-18"
+
+      country             = "US"
+      state               = "ms"
+      locality            = "Starkville"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "Microsoft ID Verified CS AOC CA 04" and
+         sig.serial == "33:00:0f:99:ef:5b:e3:14:ea:54:95:33:c9:00:00:00:0f:99:ef"
       )
 }
 
