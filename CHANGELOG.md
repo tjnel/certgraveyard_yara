@@ -4,6 +4,12 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.21] - 2026-12-21
+
+### Added
+- MAL_Compromised_Cert_RMMLoader_Certum_E2312F078CF39DE9014E9EC697CE169 (RMMLoader - Certum)
+- MAL_Compromised_Cert_ScreenConnect_Loader_Sectigo_E55C3218C41E02E0A6B0797204637229 (ScreenConnect Loader - Sectigo)
+
 ## [2026.12.19] - 2026-12-19
 
 ### Added
