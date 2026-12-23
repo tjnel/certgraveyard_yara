@@ -4,6 +4,13 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.23] - 2026-12-23
+
+### Added
+- MAL_Compromised_Cert_HijackLoader_SSL_com_6D1C3FD444DE0BEE8E248E1ADF69BF99 (HijackLoader - SSL.com)
+- MAL_Compromised_Cert_FakeTrading_SSL_com_1A599A1F3A1AEE2C5B057DACCC1BD722 (FakeTrading - SSL.com)
+- MAL_Compromised_Cert_SepoliaRAT_SSL_com_3806BF8B51C4A7749C904B29B291A74A (SepoliaRAT - SSL.com)
+
 ## [2026.12.21] - 2026-12-21
 
 ### Added
