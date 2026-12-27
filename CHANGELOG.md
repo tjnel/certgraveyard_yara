@@ -4,6 +4,25 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.27] - 2026-12-27
+
+### Added
+- MAL_Compromised_Cert_FakeDocument_Certum_3F763301DD8DE698B7F0D2FD47FD2FFC (FakeDocument - Certum)
+- MAL_Compromised_Cert_Golden_Gh0st_Loader_Certum_1E1D629DB7B64E30EBD6FC18124E43DD (Golden Gh0st Loader - Certum)
+- MAL_Compromised_Cert_HijackLoader_Sectigo_958C01471C200EB638AA85115CBDA464 (HijackLoader - Sectigo)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_547EF6CE687C02A90D0CB007B47BC642 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_ScreenConnect_Loader_Microsoft_3300105830C6F3FF45480FDFB4000000105830 (ScreenConnect Loader - Microsoft)
+- MAL_Compromised_Cert_DeviceSync_RAT_Certum_141E4A7CFA5BF8D5E32A53B50E97ECA5 (DeviceSync RAT - Certum)
+- MAL_Compromised_Cert_SideWinder_Microsoft_33000DDCA7CBA4493664FE2AEA0000000DDCA7 (SideWinder - Microsoft)
+- MAL_Compromised_Cert_FakeRMM_Microsoft_33000FE769F522B793C1D5290D0000000FE769 (FakeRMM - Microsoft)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_48A5B6B6A837C5AD7177BA02D2252400 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_FakeRMM_Microsoft_33001013E35CFE0AD42C14F82E0000001013E3 (FakeRMM - Microsoft)
+- MAL_Compromised_Cert_Gh0stRAT_Certum_4174F4E92E351BA216166B09D6353D6C (Gh0stRAT - Certum)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_49D1D8983792DF359F987C997ED49073 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_242D80125A811639949CF36A9FBF0550 (FakeRMM - SSL.com)
+- MAL_Compromised_Cert_ScreenConnect_Loader_Microsoft_3300103EDD240FAA589F46923F000000103EDD (ScreenConnect Loader - Microsoft)
+- MAL_Compromised_Cert_FakeRMM_SSL_com_3E5A2DEA542CDCE682C2E459D13C5449 (FakeRMM - SSL.com)
+
 ## [2026.12.23] - 2026-12-23
 
 ### Added
