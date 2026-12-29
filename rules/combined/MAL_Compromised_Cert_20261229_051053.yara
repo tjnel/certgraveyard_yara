@@ -9065,6 +9065,41 @@ rule MAL_Compromised_Cert_Certificate_warming_SSL_com_186B7247D7FA9CA90D69DF0918
       )
 }
 
+rule MAL_Compromised_Cert_Certificate_warming_SSL_com_2A2065ABB1E0EFC95B3598DC6610AF22 {
+   meta:
+      description         = "Detects Certificate warming with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-10-03"
+      version             = "1.0"
+
+      hash                = "8d8d63f7b21ea1d707c01e011d1bf3be35685b657dfa860a0e411be9f0608a4c"
+      malware             = "Certificate warming"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Samantha Barrett"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "2a:20:65:ab:b1:e0:ef:c9:5b:35:98:dc:66:10:af:22"
+      cert_thumbprint     = "279edfd31ecb39b1c2e391870da9214121389c66"
+      cert_valid_from     = "2026-10-03"
+      cert_valid_to       = "2027-10-03"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Coconut Creek"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "2a:20:65:ab:b1:e0:ef:c9:5b:35:98:dc:66:10:af:22"
+      )
+}
+
 rule MAL_Compromised_Cert_Certificate_warming_SSL_com_4CE56A1FAD8F3678CF465B32174E5A9F {
    meta:
       description         = "Detects Certificate warming with compromised cert (SSL.com)"
@@ -19460,6 +19495,41 @@ rule MAL_Compromised_Cert_FakeDocument_GlobalSign_1189B31F608EF0CFB2B2F27F {
       )
 }
 
+rule MAL_Compromised_Cert_FakeDocument_GlobalSign_1E6F7A51F945302E2BA0CE33 {
+   meta:
+      description         = "Detects FakeDocument with compromised cert (GlobalSign)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-07-23"
+      version             = "1.0"
+
+      hash                = "0c62599752a42ad46c80d7064cddcf35becf89ca72651b903f350b863898aab2"
+      malware             = "FakeDocument"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "BLUE BAY SOFTWARE DEVELOPERS LLC"
+      cert_issuer_short   = "GlobalSign"
+      cert_issuer         = "GlobalSign GCC R45 EV CodeSigning CA 2020"
+      cert_serial         = "1e:6f:7a:51:f9:45:30:2e:2b:a0:ce:33"
+      cert_thumbprint     = "058e04e6014aaef2dbd44f89bba026cc266e57f5"
+      cert_valid_from     = "2026-07-23"
+      cert_valid_to       = "2027-04-04"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Miami"
+      email               = "info@bluebaysoftware.dev"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "GlobalSign GCC R45 EV CodeSigning CA 2020" and
+         sig.serial == "1e:6f:7a:51:f9:45:30:2e:2b:a0:ce:33"
+      )
+}
+
 rule MAL_Compromised_Cert_FakeDocument_GlobalSign_2EE2D41E4BD4CD3C3A3CC9B8 {
    meta:
       description         = "Detects FakeDocument with compromised cert (GlobalSign)"
@@ -19632,6 +19702,41 @@ rule MAL_Compromised_Cert_FakeDocument_GlobalSign_7CB161B58EB2E9DA1CD0A36D {
       for any sig in pe.signatures : (
          sig.issuer contains "GlobalSign GCC R45 EV CodeSigning CA 2020" and
          sig.serial == "7c:b1:61:b5:8e:b2:e9:da:1c:d0:a3:6d"
+      )
+}
+
+rule MAL_Compromised_Cert_FakeDocument_GlobalSign_7E1CE7242C57E57F4093E8D0 {
+   meta:
+      description         = "Detects FakeDocument with compromised cert (GlobalSign)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-08-10"
+      version             = "1.0"
+
+      hash                = "136cfcb60ae24cf26b9d9343ea0083ce4d9e550095bde35e3e76d484aed65fef"
+      malware             = "FakeDocument"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "BLUE BAY SOFTWARE DEVELOPERS LLC"
+      cert_issuer_short   = "GlobalSign"
+      cert_issuer         = "GlobalSign GCC R45 EV CodeSigning CA 2020"
+      cert_serial         = "7e:1c:e7:24:2c:57:e5:7f:40:93:e8:d0"
+      cert_thumbprint     = "541500951212ed1e70bb007c743ff6fd3ea4d3de"
+      cert_valid_from     = "2026-08-10"
+      cert_valid_to       = "2027-04-04"
+
+      country             = "US"
+      state               = "Florida"
+      locality            = "Miami"
+      email               = "info@bluebaysoftware.dev"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "GlobalSign GCC R45 EV CodeSigning CA 2020" and
+         sig.serial == "7e:1c:e7:24:2c:57:e5:7f:40:93:e8:d0"
       )
 }
 
@@ -37167,6 +37272,41 @@ rule MAL_Compromised_Cert_Lazarus_Sectigo_029BF7E1CB09FE277564BD27C267DE5A {
       for any sig in pe.signatures : (
          sig.issuer contains "Sectigo Public Code Signing CA R36" and
          sig.serial == "02:9b:f7:e1:cb:09:fe:27:75:64:bd:27:c2:67:de:5a"
+      )
+}
+
+rule MAL_Compromised_Cert_LeaksPublic_Stealer_SSL_com_20191020F1F9B9B5124B2B2846B9E664 {
+   meta:
+      description         = "Detects LeaksPublic Stealer with compromised cert (SSL.com)"
+      author              = "TNEL (https://github.com/tjnel/certgraveyard_yara)"
+      reference           = "https://certgraveyard.org"
+      date                = "2026-07-23"
+      version             = "1.0"
+
+      hash                = "d64d80c437e834a588dafe114ebbeed3cd9f96e0b912e0e015aa007f69183dc8"
+      malware             = "LeaksPublic Stealer"
+      malware_type        = "Unknown"
+      malware_notes       = ""
+
+      signer              = "Aline da Silva Soares"
+      cert_issuer_short   = "SSL.com"
+      cert_issuer         = "SSL.com Code Signing Intermediate CA RSA R1"
+      cert_serial         = "20:19:10:20:f1:f9:b9:b5:12:4b:2b:28:46:b9:e6:64"
+      cert_thumbprint     = "09e43d82b8cf116b6acfda3b91a2400b6675f26b"
+      cert_valid_from     = "2026-07-23"
+      cert_valid_to       = "2027-07-23"
+
+      country             = "BR"
+      state               = "São Paulo"
+      locality            = "São Paulo"
+      email               = "---"
+      rdn_serial_number   = ""
+
+   condition:
+      uint16(0) == 0x5a4d and
+      for any sig in pe.signatures : (
+         sig.issuer contains "SSL.com Code Signing Intermediate CA RSA R1" and
+         sig.serial == "20:19:10:20:f1:f9:b9:b5:12:4b:2b:28:46:b9:e6:64"
       )
 }
 

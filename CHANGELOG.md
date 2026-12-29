@@ -4,6 +4,14 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.29] - 2026-12-29
+
+### Added
+- MAL_Compromised_Cert_Certificate_warming_SSL_com_2A2065ABB1E0EFC95B3598DC6610AF22 (Certificate warming - SSL.com)
+- MAL_Compromised_Cert_LeaksPublic_Stealer_SSL_com_20191020F1F9B9B5124B2B2846B9E664 (LeaksPublic Stealer - SSL.com)
+- MAL_Compromised_Cert_FakeDocument_GlobalSign_1E6F7A51F945302E2BA0CE33 (FakeDocument - GlobalSign)
+- MAL_Compromised_Cert_FakeDocument_GlobalSign_7E1CE7242C57E57F4093E8D0 (FakeDocument - GlobalSign)
+
 ## [2026.12.27] - 2026-12-27
 
 ### Added
