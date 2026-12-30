@@ -4,6 +4,20 @@ All notable changes to the CertGraveyard YARA rules will be documented in this f
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026.12.30] - 2026-12-30
+
+### Added
+- MAL_Compromised_Cert_Certificate_warming_SSL_com_12647FF5E6488429586FD63B21BAD8C6 (Certificate warming - SSL.com)
+- MAL_Compromised_Cert_SafeRat_Certum_7C983E519620D1AAFA7C3511E4F0290 (SafeRat - Certum)
+- MAL_Compromised_Cert_Traffer_Sectigo_3CC0302D530944E5210EB34C788D7694 (Traffer - Sectigo)
+- MAL_Compromised_Cert_Certificate_warming_SSL_com_7DE6324458EAEB5D82EEA19F4BD99754 (Certificate warming - SSL.com)
+- MAL_Compromised_Cert_SoftHub_Sectigo_DD4C0277497D99DF84AC440DA382048B (SoftHub - Sectigo)
+- MAL_Compromised_Cert_SoftWorkers_Sectigo_1EB81979F069C986BE1C7FBA717827EC (SoftWorkers - Sectigo)
+- MAL_Compromised_Cert_SepoliaRAT_SSL_com_58671F14FBED82E62DEE2D2872C6BC70 (SepoliaRAT - SSL.com)
+- MAL_Compromised_Cert_Certificate_warming_SSL_com_2185A35B6F46B7DCD9E4994E71B8EFEA (Certificate warming - SSL.com)
+- MAL_Compromised_Cert_Unknown_Certum_1742D3824510E621C48E0B78D35BF0D4 (Unknown - Certum)
+- MAL_Compromised_Cert_Nullezz_Stealer_DigiCert_D12417B6AAD5148ACAAA5B4FC428EF1 (Nullezz Stealer - DigiCert)
+
 ## [2026.12.29] - 2026-12-29
 
 ### Added
