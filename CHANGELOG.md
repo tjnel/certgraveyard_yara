@@ -4192,6 +4192,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Checked 2027-01-02
+- No new certificates detected
+
 ### Checked 2027-01-01
 - No new certificates detected
 
